@@ -1,4 +1,5 @@
 #pragma once
+#include <chrono>
 
 namespace morpheus
 {
@@ -6,7 +7,11 @@ namespace morpheus
     class Simulator
     {
     public:
-        void run();
+        void save_run_data();
+        void advance(std::chrono::nanoseconds increment);
+
+    private:
+        std::chrono::nanoseconds _sim_time;
     };
 
 }
