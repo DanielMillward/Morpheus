@@ -1,1 +1,3 @@
 add_subdirectory(sample_rocket)
+
+add_subdirectory(falling_point)

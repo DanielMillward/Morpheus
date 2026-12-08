@@ -16,11 +16,11 @@ set_target_properties(sample_rocket PROPERTIES
     EXCLUDE_FROM_DEFAULT_BUILD TRUE
 )
 
-# Copies over the JSON config file to the build directory
+# Copies over the YAML config file to the build directory
 add_custom_command(TARGET sample_rocket POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        "${CMAKE_CURRENT_SOURCE_DIR}/config.json"
-        "$<TARGET_FILE_DIR:sample_rocket>/config.json" # <TARGET_FILE_DIR:sample_rocket> ==  directory of sample_rocket executable
-    COMMENT "Copying example JSON config over"
+        "${CMAKE_CURRENT_SOURCE_DIR}/config.yaml"
+        "$<TARGET_FILE_DIR:sample_rocket>/config.yaml" # <TARGET_FILE_DIR:sample_rocket> ==  directory of sample_rocket executable
+    COMMENT "Copying example YAML config over"
     VERBATIM
 )

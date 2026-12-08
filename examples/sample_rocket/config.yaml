@@ -1,0 +1,5 @@
+environment:
+  ground:
+    kinetic_friction: 0.5 # grass
+  atmosphere:
+    

@@ -2,6 +2,7 @@
 #include <iostream>
 #include <morpheus/morpheus.hpp>
 
+// The simulator can only be accessed from functions in this file
 namespace
 {
     morpheus::Simulator *active_simulator = nullptr;
@@ -9,14 +10,9 @@ namespace
 
 namespace morpheus::arduino
 {
-    void use_simulator(Simulator &simulator)
-    {
-        active_simulator = &simulator;
-    }
-
     void run(void (*setup)(), void (*loop)(), Simulator &simulator)
     {
-        use_simulator(simulator);
+        active_simulator = &simulator;
         setup();
         std::cout << "Called setup" << std::endl;
     }
